@@ -1,4 +1,15 @@
 node_modules
 .env
+.env.local
 dist
 build
+coverage
+
+# local video storage used in development
+server/uploads
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

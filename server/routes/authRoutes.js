@@ -1,18 +1,13 @@
 const express = require("express");
-const {
-  registerUser,
-  loginUser,
-} = require("../controllers/authController");
-
-const { protect } = require("../middleware/authMiddleware");
+const { registerUser, loginUser, getMe } = require("../controllers/authController");
+const { protect } = require("../middleware/auth");
+const { authLimiter } = require("../middleware/rateLimit");
 
 const router = express.Router();
 
-router.post("/register", registerUser);
-router.post("/login", loginUser);
-
-router.get("/profile", protect, (req, res) => {
-  res.json(req.user);
-});
+router.post("/register", authLimiter, registerUser);
+router.post("/login", authLimiter, loginUser);
+router.get("/me", protect, getMe);
+router.get("/profile", protect, getMe); // older name, kept so existing clients still work
 
 module.exports = router;
