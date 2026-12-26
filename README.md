@@ -247,3 +247,6 @@ Render's free tier sleeps after about 15 minutes without traffic, so the first r
 ## Author
 
 Built by Lasya as a full-stack portfolio project.
+
+**Live demo:** https://silentvox.onrender.com
+**API:** https://silentvox-api.onrender.com/api/health
